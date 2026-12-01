@@ -606,7 +606,7 @@
   }
 
   /* ------------------------------------------------------------------
-     7-1-1. 한정 특가 재고
+     7-1-1. 이달의 별 (specials)
      ------------------------------------------------------------------ */
   function initSpecials() {
     var PK = window.PriceKit;
@@ -621,28 +621,30 @@
       var low = list.slice().sort(function (a, b) { return a.final - b.final; })[0];
       var withQ = list.filter(function (s) { return s.item.quote; })
         .sort(function (a, b) { return a.item.quote.monthly - b.item.quote.monthly; })[0];   // 월 납입금이 가장 낮은 견적
-      var names = [];
-      list.forEach(function (s) { var n = s.item.name.split(" ").slice(0, 2).join(" "); if (names.indexOf(n) < 0) names.push(n); });
+      var names = [];   // 무이자 견적이 있으면 그 차종만 이름에 넣습니다 (무이자가 없는 차종이 섞여 보이지 않도록)
+      list.filter(function (s) { return !withQ || s.item.quote || s.item.free; })
+        .forEach(function (s) { var n = s.item.name.split(" ").slice(0, 2).join(" "); if (names.indexOf(n) < 0) names.push(n); });
       $("#hdSpecialTitle").textContent = withQ
         ? names.join(" · ") + " " + withQ.item.quote.months + "개월 무이자 →"
-        : names.join(" · ") + " 특가 " + PK.won(low.final) + "부터 →";
+        : names.join(" · ") + " " + PK.won(low.final) + "부터 →";
       $("#hdSpecialSub").textContent = withQ
-        ? "특가 " + PK.won(low.final) + "부터 · 월 " + Math.floor(withQ.item.quote.monthly / 10000) + "만원대부터"
-        : "보유 재고 한정 특별 조건";
+        ? "월 " + Math.floor(withQ.item.quote.monthly / 10000) + "만원대부터 · 이달의 별 " + list.length + "개 차종"
+        : "이달 핵심 조건";
       tile.hidden = false;
     }
-    $("#specialsNote").textContent = "※ " + PK.data.period + " · 보유 재고 한정 · 권장소비자가격(" + PK.data.priceListDate +
+    $("#specialsNote").textContent = "※ " + PK.data.period + " · 권장소비자가격(" + PK.data.priceListDate +
       " 가격표) 기준. 벤츠파이낸셜 할인 · 무이자 할부는 해당 금융 상품 이용 시 적용되며 금융 심사 결과에 따라 달라질 수 있습니다. 등록비용은 경기도 등록 기준(취득세 · 공채 · 부대비용)이며 지역 · 조건에 따라 달라집니다. 견적서가 없는 차종의 등록비용은 추정치입니다.";
     $("#specialTrack").innerHTML = list.map(function (s) {
       var sp = s.item, q = sp.quote;
       var gm = sp.guide && findModel(sp.guide);
       return '<article class="deal deal--special">' +
         (gm && gm.image ? '<div class="deal__photo"><img src="' + esc(gm.image) + '" alt="' + esc(gm.name) + '" loading="lazy" width="1200" height="675"></div>' : "") +
-        '<div class="deal__top"><span class="deal__my">' + esc(sp.my) + '</span><span class="deal__badge deal__badge--gold">한정 특가</span></div>' +
+        '<div class="deal__top"><span class="deal__my">' + esc(sp.my) + '</span><span class="deal__badge deal__badge--gold">이달의 별</span></div>' +
         '<h3 class="deal__name">' + esc(sp.name) + "</h3>" +
         '<p class="deal__off">' + PK.won(s.final) + "</p>" +
         '<p class="deal__was"><s>' + PK.won(s.msrp) + "</s> · " + PK.won(s.discount) + " 할인 (" + sp.rate + "%)</p>" +
-        '<p class="deal__rate">' + esc(sp.rateText) + "<span>벤츠파이낸셜 이용 시</span></p>" +
+        '<p class="deal__rate">' + esc(sp.rateText) + (sp.rateText.indexOf("벤츠파이낸셜") > -1 ? "<span>벤츠파이낸셜 이용 시</span>" : "") + "</p>" +
+        (!q && sp.free ? '<p class="deal__tag">' + esc(sp.free) + " 할부 가능" + (sp.down ? '<span class="deal__down">선수금 ' + sp.down + "%</span>" : "") + "</p>" : "") +
         (q ? '<dl class="quote">' +
           '<div class="quote__head"><dt>견적 예시</dt><dd>' + q.months + "개월 " + (q.apr ? q.apr + "%" : "무이자") + "</dd></div>" +
           "<div><dt>선수금 (" + q.downRate + "%)</dt><dd>" + PK.won(q.down) + "</dd></div>" +
@@ -652,11 +654,11 @@
           "</dl>"
         : '<dl class="quote">' +
           '<div class="quote__head"><dt>현금 구매 시</dt><dd>경기 등록 기준</dd></div>' +
-          "<div><dt>특가</dt><dd>" + PK.won(s.final) + "</dd></div>" +
+          "<div><dt>할인가</dt><dd>" + PK.won(s.final) + "</dd></div>" +
           "<div><dt>등록비용 (약)</dt><dd>" + PK.won(s.reg) + "</dd></div>" +
           '<div class="quote__total"><dt>총 구매 비용 <small>차량가 + 등록비</small></dt><dd>약 ' + PK.won(s.upfront) + "</dd></div>" +
           "</dl>") +
-        '<button type="button" class="btn btn--light btn--block" data-special="' + esc(s.key) + '">이 특가로 상담하기</button>' +
+        '<button type="button" class="btn btn--light btn--block" data-special="' + esc(s.key) + '">이 조건으로 상담하기</button>' +
         "</article>";
     }).join("");
     $("#specialTrack").addEventListener("click", function (e) {

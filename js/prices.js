@@ -59,9 +59,10 @@
 
   function specialMessage(s) {
     var sp = s.item, q = sp.quote;
-    var lines = ["[한정 특가 재고 문의] " + sp.name + " (" + sp.my + ")",
-      "· 차량가 " + won(s.msrp) + " → 특가 " + won(s.final) + " (" + sp.rateText + ")"];
+    var lines = ["[이달의 별 문의] " + sp.name + " (" + sp.my + ")",
+      "· 차량가 " + won(s.msrp) + " → 할인가 " + won(s.final) + " (" + sp.rateText + ")"];
     if (q) lines.push("· 견적 예시: 선수금 " + q.downRate + "% · " + q.months + "개월 " + (q.apr ? q.apr + "%" : "무이자") + " · 월 " + q.monthly.toLocaleString("ko-KR") + "원");
+    else if (sp.free) lines.push("· " + sp.free + " 할부" + (sp.down ? " · 선수금 " + sp.down + "%" : ""));
     return lines.join("\n");
   }
 

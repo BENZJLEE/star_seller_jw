@@ -19,16 +19,16 @@
    ========================================================================== */
 
 window.FINANCE = {
-  month: "2026년 11~12월",
+  month: "2026년 12월",
   basis: "60개월 · 선수금 30% 기준",
 
   points: [
-    { big: "0%", title: "무이자 할부", desc: "24개월(일부 차종은 36개월도 가능) 무이자 할부. 선수금은 차량가의 65%, E 200은 75%입니다.", sub: "C 200 · E 200 · E 300(MY27 포함) · S 450 · GLB · GLC · GLE · GLS · G 63 · EQE · EQS 등" },
-    { big: "3.86%", title: "저금리 할부", desc: "GLE 450 4MATIC · Coupé는 연 3.86%. GLS · AMG 주요 모델 4.26%, GLB 250 5.26%, C 200 5.33%, E 200 5.80%대.", sub: "60개월 · 선수금 30% 기준" },
-    { big: "4.80%", title: "잔가보장형 할부 MB-SURE", desc: "만기 때 차량 가치를 미리 보장받아 월 납입금을 낮추는 할부입니다. GLE 450 연 4.80%부터.", sub: "60개월 · 선수금 30% 기준" },
-    { big: "+5%", title: "금융 이용 시 추가 할인", desc: "벤츠파이낸셜을 이용하면 차량 할인에 더해지는 추가 할인. E 200 EXCLUSIVE(26년식) +5%, 주요 모델 +4%.", sub: "모델 · 연식에 따라 +1~5%" },
-    { big: "교환", title: "신차 · 타이어 교환 서비스", desc: "할부 이용 시 신차교환서비스, MB-SURE · 운용리스 이용 시 타이어교환서비스까지 함께 제공됩니다.", sub: "금융리스는 제외" },
-    { big: "−0.4%", title: "다시 이용하는 고객 금리 인하", desc: "벤츠파이낸셜을 이용 중이거나 이용했던 고객은 할부 · MB-SURE 금리가 약 0.4% 낮아집니다. 리스 · 장기렌트도 인하 혜택이 있습니다.", sub: "금융 종료 후 5년까지" }
+    { big: "0%", title: "무이자 할부", desc: "24개월 무이자 할부. AMG 주요 모델은 36 · 48개월까지 가능합니다. 필요한 선수금은 모델마다 다릅니다.", sub: "E 200 · E 300(MY27 포함) · S 450 · GLC · GLC 쿠페(MY27) · GLE 350 · GLE 450 쿠페 · GLS · AMG 등" },
+    { big: "3.16%", title: "AMG 저금리 할부", desc: "AMG GLB 35 연 3.16%, AMG E 53 · S 63 3.27%, AMG GLE 53 3.33%, GLS 63 3.54%, G 63 3.57%. GLE 450 쿠페 4.28%, GLE 350 · GLS 4.52%, MY27 E 300 5.23%.", sub: "60개월 · 선수금 30% 기준" },
+    { big: "3.98%", title: "잔가보장형 할부 MB-SURE", desc: "만기 때 차량 가치를 미리 보장받아 월 납입금을 낮추는 할부입니다. AMG GLB 35 연 3.98%, GLE 450 쿠페 4.74%부터.", sub: "60개월 · 선수금 30% 기준" },
+    { big: "+5%", title: "금융 이용 시 추가 할인", desc: "벤츠파이낸셜을 이용하면 차량 할인에 더해지는 추가 할인. 12월부터 C 200 · GLB 250 · GLE 450(26년식)이 +5%로 올랐고, E 200 EXCLUSIVE(26년식)도 +5%입니다.", sub: "모델 · 연식에 따라 +1~5%" },
+    { big: "교환", title: "신차 · 타이어 교환 서비스", desc: "할부 이용 시 신차교환서비스 3년, MB-SURE · 운용리스 이용 시 타이어교환서비스까지 함께 제공됩니다.", sub: "금융리스는 제외" },
+    { big: "−0.4%", title: "다시 이용하는 고객 금리 인하", desc: "벤츠파이낸셜을 이용 중이거나 이용했던 고객은 할부 · MB-SURE 금리가 약 0.4%(AMG 0.3%) 낮아집니다. 리스 · 장기렌트도 인하 혜택이 있습니다.", sub: "금융 종료 후 5년까지" }
   ],
 
   /* 제휴 법인 · 사업자 고객 전용 */
@@ -36,55 +36,47 @@ window.FINANCE = {
 
   groups: [
     { cls: "A · GLA · GLB", rows: [
-      { my: "MY26", name: "GLB 250 4MATIC", star: true, add: "+4%", rate: 5.26, sure: 5.68, free: "24개월 · 선수금 65%", lease: true },
-      { my: "MY26", name: "Mercedes-AMG GLB 35 4MATIC", star: true, add: "+4%", rate: 4.08, sure: 4.87, free: "24개월 · 선수금 65%", lease: true },
-      { my: "MY26", name: "Mercedes-AMG A 45 S 4MATIC+", add: "+4%", rate: 6.60, sure: 6.43, free: "24개월 · 선수금 65%" },
-      { my: "MY27", name: "GLA 250 4MATIC AMG Line", add: "+4%", rate: 6.60, sure: 6.43, free: "" }
+      { my: "MY26", name: "GLB 250 4MATIC", star: true, add: "+5%", rate: 6.60, sure: 6.43, free: "" },
+      { my: "MY26", name: "Mercedes-AMG GLB 35 4MATIC", star: true, add: "+4%", rate: 3.16, sure: 3.98, free: "24 · 36 · 48개월", lease: true },
+      { my: "MY26", name: "Mercedes-AMG A 45 S 4MATIC+", add: "+4%", rate: 6.60, sure: 6.43, free: "" },
+      { my: "", name: "GLA 250 4MATIC AMG Line", add: "+4%", rate: 6.60, sure: 6.43, free: "" }
     ] },
     { cls: "C-Class", rows: [
-      { my: "MY26", name: "C 200 AVANTGARDE", star: true, add: "+4%", rate: 5.33, sure: 5.73, free: "24개월 · 선수금 65%", lease: true },
-      { my: "MY26", name: "C 200 AMG Line", star: true, add: "+4%", rate: 5.33, sure: 5.73, free: "24개월 · 선수금 65%", lease: true }
+      { my: "MY26", name: "C 200 AVANTGARDE · AMG Line", star: true, add: "+5%", rate: 6.60, sure: 6.38, free: "" }
     ] },
     { cls: "E-Class", rows: [
+      { my: "MY27", name: "E 300 4MATIC EXCLUSIVE · AMG Line", star: true, add: "+4%", rate: 5.23, sure: 5.67, free: "24개월 · 선수금 64%", lease: true },
       { my: "MY27", name: "E 200 EXCLUSIVE", star: true, add: "+4%", rate: 5.80, sure: 6.10, free: "24개월 · 선수금 75%", lease: true },
       { my: "MY27", name: "E 200 AMG Line", star: true, add: "+3%", rate: 5.82, sure: 6.11, free: "24개월 · 선수금 75%", lease: true },
       { my: "MY26", name: "E 200 EXCLUSIVE", star: true, add: "+5%", rate: 5.87, sure: 5.64, free: "24개월 · 선수금 75%" },
       { my: "MY26", name: "E 200 AMG Line", star: true, add: "+4%", rate: 5.88, sure: 5.66, free: "24개월 · 선수금 75%" },
-      { my: "MY26", name: "E 300 4MATIC EXCLUSIVE", star: true, add: "+4%", rate: 5.33, sure: 5.72, free: "24개월 · 선수금 65%" },
-      { my: "MY26", name: "E 300 4MATIC AMG Line", star: true, add: "+4%", rate: 5.33, sure: 5.72, free: "24개월 · 선수금 65%" },
-      { my: "MY27", name: "E 300 4MATIC EXCLUSIVE", star: true, add: "+4%", rate: 0, sure: 0, free: "24개월 · 선수금 64%", lease: true },
-      { my: "MY27", name: "E 300 4MATIC AMG Line", star: true, add: "+4%", rate: 0, sure: 0, free: "24개월 · 선수금 64%", lease: true },
-      { my: "MY26", name: "Mercedes-AMG E 53 HYBRID 4MATIC+", add: "", rate: 4.26, sure: 5.02, free: "24 · 36개월 · 선수금 65%", lease: true }
+      { my: "MY26", name: "E 300 4MATIC EXCLUSIVE · AMG Line", star: true, add: "+4%", rate: 5.33, sure: 5.72, free: "24개월 · 선수금 65%" },
+      { my: "MY26", name: "Mercedes-AMG E 53 HYBRID 4MATIC+", add: "", rate: 3.27, sure: 4.03, free: "24 · 36 · 48개월", lease: true }
     ] },
     { cls: "S-Class", rows: [
-      { my: "MY26", name: "S 450 4MATIC", star: true, add: "할부 +4% · 리스/렌트 +6%", rate: 5.40, sure: 5.75, free: "24개월 · 선수금 65%" },
-      { my: "MY26", name: "Mercedes-AMG S 63 E PERFORMANCE", add: "", rate: 4.26, sure: 5.02, free: "24 · 36개월 · 선수금 65%", lease: true }
+      { my: "MY26", name: "S 450 4MATIC", star: true, add: "할부 +4% · 리스 +6%", rate: 5.40, sure: 5.75, free: "24개월 · 선수금 65%" },
+      { my: "MY26", name: "Mercedes-AMG S 63 E PERFORMANCE", add: "", rate: 3.27, sure: 4.03, free: "24 · 36 · 48개월", lease: true },
+      { my: "MY27", name: "The New S-Class (S-Class 재구매 고객)", add: "", rate: 5.01, sure: 5.51, free: "24개월", lease: true }
     ] },
     { cls: "GLC", rows: [
-      { my: "MY26", name: "GLC 300 4MATIC AMG Line", star: true, add: "+4%", rate: 5.28, sure: 5.69, free: "24개월 · 선수금 65%" },
-      { my: "MY26", name: "GLC 300 4MATIC Coupé AMG Line", star: true, add: "+4%", rate: 5.28, sure: 5.69, free: "24개월 · 선수금 65%" },
-      { my: "MY26", name: "GLC 300 4MATIC AVANTGARDE", star: true, add: "+4%", rate: 5.39, sure: 5.75, free: "24개월 · 선수금 65%" },
-      { my: "MY26", name: "GLC 300 4MATIC Coupé AVANTGARDE", star: true, add: "+4%", rate: 5.39, sure: 5.75, free: "24개월 · 선수금 65%" },
-      { my: "MY27", name: "GLC 300 4MATIC Coupé AVANTGARDE", star: true, add: "+1%", rate: 5.65, sure: 5.99, free: "24개월 · 선수금 65%", lease: true },
-      { my: "MY27", name: "GLC 300 4MATIC Coupé AMG Line", star: true, add: "+1%", rate: 5.65, sure: 5.99, free: "24개월 · 선수금 65%", lease: true },
-      { my: "MY27", name: "GLC 300 4MATIC AVANTGARDE", add: "+1%", rate: 6.60, sure: 6.43, free: "" },
-      { my: "MY27", name: "GLC 300 4MATIC AMG Line", add: "+1%", rate: 6.60, sure: 6.43, free: "" }
+      { my: "MY27", name: "GLC 300 4MATIC Coupé AVANTGARDE · AMG Line", star: true, add: "+1%", rate: 5.65, sure: 5.99, free: "24개월 · 선수금 70%", lease: true },
+      { my: "MY27", name: "GLC 300 4MATIC · AVANTGARDE · AMG Line", star: true, add: "+1%", rate: 6.60, sure: 6.43, free: "" },
+      { my: "MY26", name: "GLC 300 4MATIC AMG Line · Coupé AMG Line", star: true, add: "+4%", rate: 5.28, sure: 5.69, free: "24개월 · 선수금 65%" },
+      { my: "MY26", name: "GLC 300 4MATIC AVANTGARDE · Coupé AVANTGARDE", star: true, add: "+4%", rate: 5.39, sure: 5.75, free: "24개월 · 선수금 65%" }
     ] },
     { cls: "GLE · GLS", rows: [
-      { my: "MY26", name: "GLE 450 4MATIC", star: true, add: "+4%", rate: 3.86, sure: 4.80, free: "24 · 36개월 · 선수금 65%" },
-      { my: "MY26", name: "GLE 450 4MATIC Coupé", star: true, add: "+4%", rate: 3.86, sure: 4.80, free: "24 · 36개월 · 선수금 65%" },
-      { my: "MY26", name: "GLE 350 4MATIC", add: "", rate: 4.26, sure: 5.02, free: "24 · 36개월 · 선수금 65%", lease: true },
-      { my: "MY26", name: "GLE 450 d 4MATIC Coupé", add: "", rate: 4.26, sure: 5.02, free: "24 · 36개월 · 선수금 65%", lease: true },
-      { my: "MY26", name: "Mercedes-AMG GLE 53 4MATIC+ · Coupé", add: "", rate: 4.26, sure: 5.02, free: "24 · 36개월 · 선수금 65%", lease: true },
-      { my: "MY26", name: "GLS 450 4MATIC · GLS 580 4MATIC", add: "", rate: 4.26, sure: 5.02, free: "24 · 36개월 · 선수금 65%", lease: true },
-      { my: "MY26", name: "Mercedes-AMG GLS 63 4MATIC+", add: "", rate: 4.47, sure: 5.13, free: "24 · 36개월 · 선수금 65%", lease: true },
-      { my: "MY26", name: "Mercedes-Maybach GLS 600", add: "", rate: 4.35, sure: 5.07, free: "24 · 36개월 · 선수금 65%", lease: true }
+      { my: "MY26", name: "GLE 450 4MATIC (AMG Line 포함)", star: true, add: "+5%", rate: 6.60, sure: 6.43, free: "" },
+      { my: "MY26", name: "GLE 450 4MATIC Coupé", star: true, add: "+4%", rate: 4.28, sure: 4.74, free: "24개월 · 선수금 65%" },
+      { my: "MY26", name: "GLE 350 4MATIC · GLE 450 d 4MATIC Coupé", add: "", rate: 4.52, sure: 4.87, free: "24개월 · 선수금 65%", lease: true },
+      { my: "MY26", name: "Mercedes-AMG GLE 53 4MATIC+ · Coupé", add: "", rate: 3.33, sure: 4.07, free: "24 · 36 · 48개월", lease: true },
+      { my: "MY26", name: "GLS 450 · GLS 580 · Mercedes-Maybach GLS 600", add: "", rate: 4.52, sure: 4.87, free: "24개월 · 선수금 65%", lease: true },
+      { my: "MY26", name: "Mercedes-AMG GLS 63 4MATIC+", add: "", rate: 3.54, sure: 4.18, free: "24 · 36 · 48개월", lease: true }
     ] },
-    { cls: "G-Class · 전기차", rows: [
-      { my: "", name: "Mercedes-AMG G 63", add: "", rate: 4.50, sure: 5.15, free: "24 · 36개월 · 선수금 65%", lease: true },
-      { my: "MY27", name: "EQS 400", add: "", rate: 4.19, sure: 4.88, free: "24 · 36개월 · 선수금 65%", lease: true },
-      { my: "MY26", name: "EQE · EQE SUV", add: "", rate: 4.19, sure: 4.88, free: "24 · 36개월 · 선수금 65%", lease: true },
-      { my: "", name: "EQS SUV", add: "", rate: 4.19, sure: 4.88, free: "24 · 36개월 · 선수금 65%", lease: true }
+    { cls: "G-Class · 전기차 · V-Class", rows: [
+      { my: "", name: "Mercedes-AMG G 63", add: "", rate: 3.57, sure: 4.20, free: "24 · 36 · 48개월", lease: true },
+      { my: "MY26", name: "EQE · EQE SUV · EQS SUV", add: "+1%", rate: 6.60, sure: 6.43, free: "" },
+      { my: "MY27", name: "CLA electric · GLB 250+ electric · GLC electric", add: "", rate: 5.99, sure: 5.98, free: "" },
+      { my: "MY27", name: "V 300 d 4MATIC EXCLUSIVE", add: "", rate: 5.24, sure: 5.61, free: "", lease: true }
     ] }
   ],
 
