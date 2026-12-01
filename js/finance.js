@@ -56,7 +56,7 @@ window.FINANCE = {
     { cls: "S-Class", rows: [
       { my: "MY26", name: "S 450 4MATIC", star: true, add: "할부 +4% · 리스 +6%", rate: 5.40, sure: 5.75, free: "24개월 · 선수금 65%" },
       { my: "MY26", name: "Mercedes-AMG S 63 E PERFORMANCE", add: "", rate: 3.27, sure: 4.03, free: "24 · 36 · 48개월", lease: true },
-      { my: "MY27", name: "The New S-Class (S-Class 재구매 고객)", add: "", rate: 5.01, sure: 5.51, free: "24개월", lease: true }
+      { my: "MY27", name: "The New S-Class · Mercedes-Maybach S-Class (S-Class 재구매 고객)", add: "", rate: 5.01, sure: 5.51, free: "24개월", lease: true }
     ] },
     { cls: "GLC", rows: [
       { my: "MY27", name: "GLC 300 4MATIC Coupé AVANTGARDE · AMG Line", star: true, add: "+1%", rate: 5.65, sure: 5.99, free: "24개월 · 선수금 70%", lease: true },
