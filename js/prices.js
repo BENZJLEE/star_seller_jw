@@ -21,7 +21,7 @@
 
   function calc(it) {
     var cashFinal = salePrice(it.msrp, it.cash, it.cashWon);
-    var finalPrice = salePrice(it.msrp, (it.cash || 0) + (it.mbf || 0), it.cashWon);
+    var finalPrice = it.price || salePrice(it.msrp, (it.cash || 0) + (it.mbf || 0), it.cashWon);   // price: 견적서 실판매가를 그대로 쓸 때
     var cashAmt = it.msrp - cashFinal;
     var mbfAmt = cashFinal - finalPrice;
     var discount = it.msrp - finalPrice;
@@ -42,10 +42,10 @@
 
   // 한정 특가 재고: 총 할인율(rate) 하나로 계산
   function calcSpecial(sp) {
-    var finalPrice = salePrice(sp.msrp, sp.rate);
+    var finalPrice = sp.price || salePrice(sp.msrp, sp.rate, sp.minusWon);   // price: 견적서의 실판매가격을 그대로 쓸 때
     var q = sp.quote;
     var reg = q && q.reg ? q.reg : regCost(finalPrice);
-    return { item: sp, key: key(sp), msrp: sp.msrp, final: finalPrice, discount: sp.msrp - finalPrice,
+    return { item: sp, key: key(sp) + (sp.badge ? " · " + sp.badge : ""), msrp: sp.msrp, final: finalPrice, discount: sp.msrp - finalPrice,
       reg: reg, regEstimated: !(q && q.reg),
       upfront: q ? q.down + reg : finalPrice + reg };   // 할부: 선수금 + 등록비 / 현금: 차량가 + 등록비
   }

@@ -638,19 +638,19 @@
       var sp = s.item, q = sp.quote;
       var gm = sp.guide && findModel(sp.guide);
       return '<article class="deal deal--special">' +
-        (gm && gm.image ? '<div class="deal__photo"><img src="' + esc(gm.image) + '" alt="' + esc(gm.name) + '" loading="lazy" width="1200" height="675"></div>' : "") +
-        '<div class="deal__top"><span class="deal__my">' + esc(sp.my) + '</span><span class="deal__badge deal__badge--gold">이달의 별</span></div>' +
+        (sp.image || (gm && gm.image) ? '<div class="deal__photo"><img src="' + esc(sp.image || gm.image) + '" alt="' + esc(gm.name) + '" loading="lazy" width="1200" height="675"></div>' : "") +
+        '<div class="deal__top"><span class="deal__my">' + esc(sp.my) + '</span><span class="deal__badge deal__badge--gold">이달의 별</span>' + (sp.badge ? '<span class="deal__badge">' + esc(sp.badge) + "</span>" : "") + "</div>" +
         '<h3 class="deal__name">' + esc(sp.name) + "</h3>" +
         '<p class="deal__off">' + PK.won(s.final) + "</p>" +
-        '<p class="deal__was"><s>' + PK.won(s.msrp) + "</s> · " + PK.won(s.discount) + " 할인 (" + sp.rate + "%)</p>" +
+        '<p class="deal__was"><s>' + PK.won(s.msrp) + "</s> · " + PK.won(s.discount) + " 할인 (" + sp.rate + "%" + (sp.minusWon ? " + " + PK.won(sp.minusWon) : "") + ")</p>" +
         '<p class="deal__rate">' + esc(sp.rateText) + (sp.rateText.indexOf("벤츠파이낸셜") > -1 ? "<span>벤츠파이낸셜 이용 시</span>" : "") + "</p>" +
         (!q && sp.free ? '<p class="deal__tag">' + esc(sp.free) + " 할부 가능" + (sp.down ? '<span class="deal__down">선수금 ' + sp.down + "%</span>" : "") + "</p>" : "") +
         (q ? '<dl class="quote">' +
-          '<div class="quote__head"><dt>견적 예시</dt><dd>' + q.months + "개월 " + (q.apr ? q.apr + "%" : "무이자") + "</dd></div>" +
+          '<div class="quote__head"><dt>' + (q.est ? "예상 견적" : "견적 예시") + '</dt><dd>' + q.months + "개월 " + (q.apr ? q.apr + "%" : "무이자") + "</dd></div>" +
           "<div><dt>선수금 (" + q.downRate + "%)</dt><dd>" + PK.won(q.down) + "</dd></div>" +
-          "<div><dt>등록비용</dt><dd>" + PK.won(s.reg) + "</dd></div>" +
+          "<div><dt>등록비용" + (s.regEstimated ? " (약)" : "") + "</dt><dd>" + PK.won(s.reg) + "</dd></div>" +
           '<div class="quote__total"><dt>초기 비용 <small>선수금 + 등록비</small></dt><dd>' + PK.won(s.upfront) + "</dd></div>" +
-          '<div class="quote__main"><dt>월 납입금</dt><dd>' + q.monthly.toLocaleString("ko-KR") + "원</dd></div>" +
+          '<div class="quote__main"><dt>월 납입금</dt><dd>' + (q.est ? "약 " : "") + q.monthly.toLocaleString("ko-KR") + "원</dd></div>" +
           "</dl>"
         : '<dl class="quote">' +
           '<div class="quote__head"><dt>현금 구매 시</dt><dd>경기 등록 기준</dd></div>' +

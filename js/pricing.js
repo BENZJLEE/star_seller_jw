@@ -53,13 +53,24 @@ window.PRICING = {
      ※ 12월은 이달 판매가 열리는 물량이 많은 차종 위주로 골랐습니다.
      ※ 견적 예시(quote)는 11월 견적서 기준입니다. 12월 견적서가 나오면 숫자를 바꿔 주세요. */
   specials: [
-    { my: "MY27", name: "E 200 EXCLUSIVE", msrp: 77500000, rate: 18, rateText: "할인 14% + 벤츠파이낸셜 4%", free: "24개월 무이자", down: 75, guide: "e-class" },
-    { my: "MY26", name: "GLE 450 4MATIC Coupé AMG Line", msrp: 142500000, rate: 19, rateText: "할인 15% + 벤츠파이낸셜 4%", free: "24개월 무이자", down: 65, guide: "gle" },
+    { my: "MY26", name: "GLE 450 4MATIC Coupé AMG Line", msrp: 142500000, rate: 20, minusWon: 1400000, badge: "블랙 · 블랙 시트 한정 재고",
+      rateText: "할인 15% + 한정 재고 1% + 개소세 인하분 140만원 + 벤츠파이낸셜 4%", guide: "gle", image: "assets/images/gle-coupe-my26-black.jpg",
+      quote: { downRate: 57, down: 64182000, months: 24, apr: 0, monthly: 2017410, reg: 8719490 } },   // 12월 견적서
+    { my: "MY27", name: "E 200 EXCLUSIVE", msrp: 77500000, rate: 18, rateText: "할인 14% + 벤츠파이낸셜 4%", guide: "e-class",
+      quote: { est: true, downRate: 75, down: 47662500, months: 24, apr: 0, monthly: 661979 } },   // 예상 견적 (선수금 75% 기준 계산, 견적서 나오면 교체)
+    { my: "MY27", name: "E 200 AMG Line", msrp: 81000000, rate: 17, rateText: "할인 14% + 벤츠파이낸셜 3%", guide: "e-class",
+      quote: { est: true, downRate: 75, down: 50422500, months: 24, apr: 0, monthly: 700313 } },   // 예상 견적 (선수금 75% 기준 계산, 견적서 나오면 교체)
+    { my: "MY27", name: "E 300 4MATIC EXCLUSIVE", msrp: 94800000, rate: 14, rateText: "할인 10% + 벤츠파이낸셜 4%", guide: "e-class",
+      quote: { downRate: 64, down: 52172800, months: 24, apr: 0, monthly: 1222800, reg: 6038360 } },
+    { my: "MY27", name: "E 300 4MATIC AMG Line", msrp: 100100000, rate: 14, rateText: "할인 10% + 벤츠파이낸셜 4%", guide: "e-class",
+      quote: { downRate: 64, down: 55091200, months: 24, apr: 0, monthly: 1291200, reg: 6371660 } },
     { my: "MY27", name: "GLC 300 4MATIC Coupé AVANTGARDE", msrp: 86600000, rate: 12, rateText: "할인 11% + 벤츠파이낸셜 1%", guide: "glc",
       quote: { downRate: 70, down: 53340000, months: 24, apr: 0, monthly: 952500, reg: 5594110 } },
-    { my: "MY27", name: "E 200 AMG Line", msrp: 81000000, rate: 17, rateText: "할인 14% + 벤츠파이낸셜 3%", free: "24개월 무이자", down: 75, guide: "e-class" },
     { my: "MY27", name: "GLC 300 4MATIC Coupé AMG Line", msrp: 97900000, rate: 12, rateText: "할인 11% + 벤츠파이낸셜 1%", guide: "glc",
       quote: { downRate: 70, down: 60305000, months: 24, apr: 0, monthly: 1076870, reg: 6314120 } },
+    { my: "MY26", name: "GLE 450 4MATIC Coupé AMG Line", msrp: 142500000, rate: 19, price: 115430000, badge: "화이트 · 블랙 시트 재고",
+      rateText: "할인 15% + 벤츠파이낸셜 4%", guide: "gle", image: "assets/images/gle-coupe-my26-white.jpg",
+      quote: { downRate: 58, down: 66949400, months: 24, apr: 0, monthly: 2020020, reg: 8936620 } },   // 12월 견적서 (실판매가 115,430,000원)
     { my: "MY27", name: "GLE 450 4MATIC AMG Line", msrp: 136700000, rate: 5, rateText: "할인 5% · 신형 GLE", guide: "gle" }
   ],
 
@@ -179,7 +190,7 @@ window.PRICING = {
     { my: "MY26", cls: "GLE · GLS", name: "GLE 450 4MATIC AMG Line", msrp: 139000000, cash: 12, mbf: 5, badge: "12월 금융 할인 +5%", guide: "gle" },
     { my: "MY26", cls: "GLE · GLS", name: "Mercedes-AMG GLE 53 4MATIC+", msrp: 166000000, cash: 8, free: "24/36/48개월 무이자", badge: "AMG 최대 48개월 무이자", guide: "gle" },
     { my: "MY26", cls: "GLE · GLS", name: "GLE 450 d 4MATIC Coupé AMG Line", msrp: 134000000, cash: 12, free: "24개월 무이자", badge: "무이자 할부", guide: "gle" },
-    { my: "MY26", cls: "GLE · GLS", name: "GLE 450 4MATIC Coupé AMG Line", msrp: 142500000, cash: 15, mbf: 4, free: "24개월 무이자", guide: "gle" },
+    { my: "MY26", cls: "GLE · GLS", name: "GLE 450 4MATIC Coupé AMG Line", msrp: 142500000, cash: 15, mbf: 4, price: 115430000, free: "24개월 무이자", guide: "gle" },
     { my: "MY26", cls: "GLE · GLS", name: "Mercedes-AMG GLE 53 4MATIC+ Coupé", msrp: 170000000, cash: 5, free: "24/36/48개월 무이자", badge: "AMG 최대 48개월 무이자", guide: "gle" },
     { my: "MY26", cls: "GLE · GLS", name: "GLS 450 4MATIC AMG Line Premium", msrp: 158500000, cash: 8, free: "24개월 무이자", badge: "무이자 할부", guide: "gls" },
     { my: "MY26", cls: "GLE · GLS", name: "GLS 580 4MATIC AMG Line", msrp: 193400000, cash: 9, free: "24개월 무이자", badge: "무이자 할부", guide: "gls" },
