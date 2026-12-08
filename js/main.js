@@ -681,6 +681,12 @@
     return s;
   }
 
+  function specialActive(sp) {
+    if (!sp || !sp.list || !sp.list.length) return false;
+    var now = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); // 한국 시간 기준 날짜
+    return now >= sp.start && now <= sp.end;
+  }
+
   function initMou() {
     var M = window.MOU;
     if (!M || !M.list || !M.list.length) return;
@@ -689,30 +695,87 @@
       var parts = row.split("|");
       return { name: parts[0], parent: parts[1] || "", n: normCo(parts[0]), p: normCo(parts[1] || "") };
     });
-    $("#mouCount").textContent = M.updated + " 기준 " + list.length + "개 법인 · 전문직 협회";
+    var SP = specialActive(M.special) ? M.special : null;
+    var spList = SP ? SP.list.map(function (row) {
+      var parts = row.split("|");
+      return { name: parts[0], group: parts[1], n: normCo(parts[0]), g: normCo(parts[1]) };
+    }) : [];
+    $("#mouCount").textContent = M.updated + " 기준 " + list.length + "개 법인 · 전문직 협회" +
+      (SP ? " · 12월 특별 대상 계열사 " + spList.length + "곳" : "");
+
+    if (SP) {
+      var box = $("#mouSpecial");
+      box.hidden = false;
+      box.innerHTML = '<small>' + esc(SP.period.replace(/^2026년 /, "")) + ' 한정</small>' +
+        "<b>" + esc(SP.groups.join(" · ")) + " 계열사<br>임직원 · CEO 추가 할인 <em>" + esc(SP.rate) + "</em></b>" +
+        "<p>" + esc(SP.models) + "</p>" +
+        "<p>MOU 체결 여부와 관계없이 6개 그룹 계열사 재직자라면 대상입니다. 회사명으로 바로 확인해 보세요.</p>";
+      var tile = $("#hdMouSub");
+      if (tile) tile.textContent = "12월 한정 · 대기업 계열사 추가 " + SP.rate;
+      if ($("#hdMouTile")) { $("#hdMouTile").classList.add("hd-tile--special"); $("#hdMouBadge").hidden = false; }
+      var promo = $("#hdPromo");
+      if (promo) {
+        promo.hidden = false;
+        promo.innerHTML = '<span class="hd-promo__tag">12월 한정 · ' + "12.7~12.31" + "</span>" +
+          '<span class="hd-promo__txt"><b>' + esc(SP.groups.join(" · ")) + " 계열사<br>임직원 · CEO</b>" +
+          "<small>E-Class · GLC · GLE 구매 시 12월 할인에 추가로</small></span>" +
+          '<span class="hd-promo__rate"><small>추가 할인</small>' + esc(SP.rate) + "</span>" +
+          '<span class="hd-promo__go">우리 회사 대상인지 확인 <i aria-hidden="true">→</i></span>';
+        promo.addEventListener("click", function () { setTimeout(function () { $("#mouQ").focus({ preventScroll: true }); }, 700); });
+      }
+      var dealsSp = $("#dealsSpecial");
+      if (dealsSp) {
+        dealsSp.hidden = false;
+        dealsSp.innerHTML = '<span class="deals-sp__tag">12월 한정</span>' +
+          "<p><b>" + esc(SP.groups.join(" · ")) + " 계열사 임직원 · CEO</b>는 E-Class · GLC · GLE 구매 시 12월 할인에 <b>추가 " + esc(SP.rate) + "</b> 할인을 더 받을 수 있습니다.</p>" +
+          '<a href="#mou">우리 회사 대상인지 확인 →</a>';
+      }
+    }
+
     var input = $("#mouQ"), out = $("#mouResult");
     var ask = '<a href="#contact" class="mou__ask">상담으로 확인하기 →</a>';
+    var spHit = false;
+
+    function chips(arr, label) {
+      return "<ul>" + arr.slice(0, 8).map(label).join("") +
+        (arr.length > 8 ? "<li class=\"mou__more\">외 " + (arr.length - 8) + "곳</li>" : "") + "</ul>";
+    }
 
     input.addEventListener("input", function () {
       var q = normCo(input.value);
+      spHit = false;
       if (q.length < 2) { out.innerHTML = ""; return; }
       var hits = list.filter(function (c) { return c.n.indexOf(q) > -1 || (c.p && c.p.indexOf(q) > -1); });
-      if (!hits.length) {
-        out.innerHTML = '<div class="mou__none"><b>목록에서 찾지 못했습니다.</b><p>법인명이 다르게 등록되어 있거나 최근 체결된 회사일 수 있습니다. 회사명을 알려주시면 직접 확인해 드립니다.</p>' + ask + "</div>";
-        return;
+      var sp = spList.filter(function (c) { return c.n.indexOf(q) > -1 || c.g === q; });
+      var html = "";
+      if (sp.length) {
+        spHit = true;
+        var groups = sp.map(function (c) { return c.group; }).filter(function (g, i, a) { return a.indexOf(g) === i; });
+        html += '<div class="mou__sp"><b>12월 특별 혜택 대상입니다 · ' + esc(groups.join(" · ")) + " 계열사</b>" +
+          chips(sp, function (c) { return "<li>" + esc(c.name) + " <small>" + esc(c.group) + "</small></li>"; }) +
+          "<p class=\"mou__sp-rate\">임직원 · CEO 추가 할인 <em>" + esc(SP.rate) + "</em> · " + esc(SP.period.replace(/^2026년 /, "")) + "</p>" +
+          "<p>대상 차종: " + esc(SP.models) + "</p>" +
+          "<p>" + esc(SP.note) + "</p></div>";
       }
-      var pro = hits.some(function (c) { return c.parent === "전문직"; });
-      out.innerHTML = '<div class="mou__ok"><b>제휴 법인 ' + hits.length + "곳이 확인됩니다.</b>" +
-        "<ul>" + hits.slice(0, 8).map(function (c) {
-          return "<li>" + esc(c.name) + (c.parent && c.parent !== "전문직" ? " <small>" + esc(c.parent) + "</small>" : "") + "</li>";
-        }).join("") + (hits.length > 8 ? "<li class=\"mou__more\">외 " + (hits.length - 8) + "곳</li>" : "") + "</ul>" +
-        "<p>" + esc(pro ? M.proBenefit : M.benefit) + "</p>" + ask + "</div>";
+      if (hits.length) {
+        var pro = hits.some(function (c) { return c.parent === "전문직"; });
+        html += '<div class="mou__ok"><b>제휴 법인 ' + hits.length + "곳이 확인됩니다.</b>" +
+          chips(hits, function (c) {
+            return "<li>" + esc(c.name) + (c.parent && c.parent !== "전문직" ? " <small>" + esc(c.parent) + "</small>" : "") + "</li>";
+          }) +
+          "<p>" + esc(pro ? M.proBenefit : M.benefit) + "</p></div>";
+      }
+      if (!html) {
+        html = '<div class="mou__none"><b>목록에서 찾지 못했습니다.</b><p>법인명이 다르게 등록되어 있거나 최근 체결된 회사일 수 있습니다. 회사명을 알려주시면 직접 확인해 드립니다.</p></div>';
+      }
+      out.innerHTML = html + ask;
     });
     out.addEventListener("click", function (e) {
       if (!e.target.closest(".mou__ask")) return;
       var msg = $("#f-msg");
-      var t = "[임직원 혜택 문의] 재직 회사: " + input.value.trim();
-      if (msg.value.indexOf("[임직원 혜택 문의]") !== 0) msg.value = t + (msg.value ? "\n\n" + msg.value : "");
+      var tag = spHit ? "[12월 대기업 임직원 특별 혜택 문의]" : "[임직원 혜택 문의]";
+      var t = tag + " 재직 회사: " + input.value.trim();
+      if (msg.value.indexOf(tag) !== 0) msg.value = t + (msg.value ? "\n\n" + msg.value : "");
     });
   }
 

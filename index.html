@@ -36,8 +36,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261206a">
-  <link rel="stylesheet" href="css/star.css?v=20261206a">
+  <link rel="stylesheet" href="css/style.css?v=20261208a">
+  <link rel="stylesheet" href="css/star.css?v=20261208a">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -73,6 +73,7 @@
 <section class="hero hero--photo hero--deal" id="top">
   <div class="hero__bg" aria-hidden="true"><i id="hbA"></i><i id="hbB"></i></div>
   <div class="container hero__inner hd">
+    <a class="hd-promo" id="hdPromo" href="#mou" hidden></a>
     <div class="hd__main">
       <h1 class="sr-only">벤츠 이진우 과장 | 스타셀러 개인 상담 및 이달의 구매 조건</h1>
       <p class="eyebrow eyebrow--light">STAR SELLER · MERCEDES-BENZ</p>
@@ -111,9 +112,9 @@
         <span class="hd-tile__img" style="background-image:url(assets/images/gle-new.jpg)"><i class="hd-tile__new">NEW</i></span>
         <span class="hd-tile__txt"><small>27년식 신형 출시</small><b>The new GLE · GLS →</b><em>신형에서 달라진 점 보기</em></span>
       </a>
-      <a class="hd-tile" href="#mou">
-        <span class="hd-tile__img" style="background-image:url(assets/images/s-class.jpg)"></span>
-        <span class="hd-tile__txt"><small>CORPORATE BENEFIT</small><b>우리 회사, 벤츠 제휴사일까? →</b><em>회사명으로 추가 혜택 확인</em></span>
+      <a class="hd-tile" href="#mou" id="hdMouTile">
+        <span class="hd-tile__img" style="background-image:url(assets/images/s-class.jpg)"><i class="hd-tile__new hd-tile__new--gold" id="hdMouBadge" hidden>12월 +7%</i></span>
+        <span class="hd-tile__txt"><small>CORPORATE BENEFIT</small><b>우리 회사, 벤츠 제휴사일까? →</b><em id="hdMouSub">회사명으로 추가 혜택 확인</em></span>
       </a>
     </div>
   </div>
@@ -146,6 +147,7 @@
       </div>
       <a href="price.html" class="deals__all">전체 차종 가격표 보기 <span aria-hidden="true">→</span></a>
     </div>
+    <div class="deals-sp reveal" id="dealsSpecial" hidden></div>
     <div class="deal-track" id="dealTrack"></div>
     <p class="note" id="dealsNote"></p>
   </div>
@@ -193,6 +195,7 @@
       <h2 class="section__title">우리 회사,<br>벤츠 제휴사일까?</h2>
       <p class="section__desc">회사 이름을 검색해 보세요. 제휴 법인 임직원이시면 추가 혜택을 받으실 수 있습니다.</p>
       <p class="mou__count" id="mouCount"></p>
+      <div class="mou__special" id="mouSpecial" hidden></div>
     </div>
     <div class="mou__panel reveal">
       <label for="mouQ" class="sr-only">회사명 검색</label>
@@ -587,13 +590,13 @@
   <a href="#contact" class="quickbar__main">상담 신청</a>
 </nav>
 
-<script src="js/config.js?v=20261206a"></script>
-<script src="js/models.js?v=20261206a"></script>
-<script src="js/pricing.js?v=20261206a"></script>
-<script src="js/prices.js?v=20261206a"></script>
-<script src="js/finance.js?v=20261206a"></script>
-<script src="js/mou.js?v=20261206a"></script>
-<script src="js/main.js?v=20261206a"></script>
+<script src="js/config.js?v=20261208a"></script>
+<script src="js/models.js?v=20261208a"></script>
+<script src="js/pricing.js?v=20261208a"></script>
+<script src="js/prices.js?v=20261208a"></script>
+<script src="js/finance.js?v=20261208a"></script>
+<script src="js/mou.js?v=20261208a"></script>
+<script src="js/main.js?v=20261208a"></script>
 <script>
 /* 메인 화면 '이달의 별' — 가격표 데이터(js/pricing.js)를 그대로 읽어 자동으로 바뀝니다 */
 (function () {

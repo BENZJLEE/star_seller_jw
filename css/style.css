@@ -274,6 +274,24 @@ ul, ol { list-style: none; }
 .mou__more { color: var(--silver); }
 .mou__ok p, .mou__none p { font-size: 14px; color: rgba(255,255,255,.72); margin-top: 8px; }
 .mou__ask { display: inline-block; margin-top: 16px; font-size: 15px; font-weight: 500; border-bottom: 1px solid var(--white); padding-bottom: 2px; }
+.mou__special { margin-top: 28px; padding: 22px 24px; border: 1px solid #c9a96e; background: rgba(201,169,110,.08); }
+.mou__special small { display: block; font-size: 12px; letter-spacing: .08em; color: #c9a96e; }
+.mou__special b { display: block; margin-top: 8px; font-size: 19px; font-weight: 500; line-height: 1.45; }
+.mou__special em, .mou__sp em { font-style: normal; color: #c9a96e; font-weight: 700; }
+.mou__special p { margin-top: 10px; font-size: 13px; color: rgba(255,255,255,.72); line-height: 1.6; }
+.mou__sp { padding: 18px 20px; margin-bottom: 18px; border: 1px solid #c9a96e; background: rgba(201,169,110,.08); }
+.mou__sp b { display: block; font-size: 18px; font-weight: 500; }
+.mou__sp b::before { content: "★ "; color: #c9a96e; }
+.mou__sp ul { margin: 14px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.mou__sp li { font-size: 14px; padding: 6px 12px; border: 1px solid rgba(201,169,110,.5); }
+.mou__sp li small { color: var(--silver); font-size: 12px; }
+.mou__sp p { font-size: 14px; color: rgba(255,255,255,.72); margin-top: 8px; }
+.mou__sp .mou__sp-rate { font-size: 16px; color: var(--white); }
+.deals-sp { display: flex; align-items: center; gap: 16px 20px; flex-wrap: wrap; margin-bottom: 28px; padding: 18px 22px; background: var(--ink, #111); color: #fff; }
+.deals-sp__tag { font-size: 12px; font-weight: 700; padding: 5px 10px; background: #c9a96e; color: #111; }
+.deals-sp p { flex: 1 1 320px; font-size: 15px; line-height: 1.6; }
+.deals-sp b { color: #e7cf9a; font-weight: 600; }
+.deals-sp a { font-size: 14px; font-weight: 500; border-bottom: 1px solid #fff; white-space: nowrap; }
 @media (max-width: 860px) { .mou__grid { grid-template-columns: 1fr; } }
 
 /* ---------- Price page ---------- */
