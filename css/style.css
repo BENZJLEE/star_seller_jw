@@ -635,3 +635,15 @@ ul, ol { list-style: none; }
 .quote__total dt { color: #fff !important; font-weight: 500; }
 .quote__total dt small { display: block; font-size: 11px; font-weight: 400; color: rgba(255,255,255,.5); }
 .quote__total dd { font-size: 17px; font-weight: 700; color: #fff; align-self: center; }
+
+/* ---------- 하위 페이지 소개 글 · 푸터 바로가기 (2026-12-11) ---------- */
+.seo-intro { padding: 48px 0 8px; }
+.seo-intro__title { font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; letter-spacing: -.02em; margin-bottom: 16px; }
+.seo-intro p { color: #3a3a3f; line-height: 1.8; margin-bottom: 12px; }
+.seo-intro__list { display: grid; gap: 10px; margin-bottom: 16px; padding: 0; list-style: none; }
+.seo-intro__list li { padding: 14px 16px; border: 1px solid #e6e6ea; border-radius: 12px; line-height: 1.6; }
+.seo-intro a { text-decoration: underline; text-underline-offset: 3px; }
+.seo-intro__note { font-size: 14px; color: #6a6a70 !important; }
+.footer__map { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-top: 20px; padding-bottom: 4px; font-size: 14px; }
+.footer__map a { color: rgba(255,255,255,.75); }
+.footer__map a:hover { color: #fff; }

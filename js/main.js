@@ -806,15 +806,10 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
-  injectDefs();
-  applyConfig();
-  initHeader();
-  initModels();
-  initFinder();
-  initForm();
-  initDeals();
-  initSpecials();
-  initMou();
-  initFaq();
-  initReveal();
+  /* 하위 페이지(promotion.html · mou.html · guri.html)에는 일부 섹션만 있으므로,
+     섹션이 없어서 한 기능이 멈춰도 나머지 기능은 계속 동작하게 합니다. */
+  [injectDefs, applyConfig, initHeader, initModels, initFinder, initForm,
+   initDeals, initSpecials, initMou, initFaq, initReveal].forEach(function (fn) {
+    try { fn(); } catch (e) { /* 이 페이지에 없는 섹션 */ }
+  });
 })();
