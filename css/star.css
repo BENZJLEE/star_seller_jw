@@ -39,6 +39,11 @@
 .hd { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 5vw, 72px); width: 100%; }
 .hero--deal .hero__inner { padding-bottom: 80px; }
 
+.hd__title { font-size: clamp(21px, 2.25vw, 30px); font-weight: 500; letter-spacing: -.025em; line-height: 1.4; }
+.hd__visit { text-decoration: underline; text-underline-offset: 4px; }
+.hd__visit:hover { color: #fff; }
+#visit { padding-bottom: 36px; }
+.visit-example { border-left: 3px solid var(--gold); background: var(--paper); padding: 16px 20px; margin-bottom: 20px; color: var(--ink); }
 .hd__swap { transition: opacity .3s, transform .3s; }
 .hd__swap.is-out { opacity: 0; transform: translateY(8px); }
 
